@@ -3,7 +3,9 @@
 > GetBayes provides professional statistical analysis services for academic research. Researchers upload their data and receive publication-ready statistical reports — tables, charts, effect sizes, confidence intervals, and detailed interpretations. The analysis itself typically takes 15 minutes; reports are delivered the same day, often within hours or even minutes, with iterative support throughout the process. Services are available in English and Turkish (tez istatistik, SPSS analiz, güç analizi, örneklem büyüklüğü hesaplama).
 
 Key facts:
-- 100+ analyses completed, 15-minute average analysis time (same-day delivery, often within hours or minutes), 98% satisfaction rate
+- 100+ analyses completed
+- Analysis typically takes about 15 minutes; same-day delivery, often within hours
+- Every delivery includes the report as PDF and Word, all result tables in one Excel workbook, and a methods document explaining why each test was chosen
 - Who it's for: PhD candidates, master's students, medical and dental specialty (residency/uzmanlık tezi) students, undergraduates running research or capstone projects, independent researchers, and researchers in psychology, nursing, education, medicine, dentistry, and the social sciences
 - Research-friendly pricing: written fixed quote after a free assessment; price is independent of delivery speed — revisions requested by an advisor, committee, or reviewer are always free, post-delivery Q&A is free
 - Typical requests: thesis statistics (tez istatistik), dissertation data analysis, SPSS analysis (SPSS analiz yaptırma), journal article statistics including reviewer-revision support, a priori power analysis and sample size calculation for ethics committee (etik kurul) applications

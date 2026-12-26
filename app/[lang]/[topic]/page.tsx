@@ -11,6 +11,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { MessageCircle } from "lucide-react";
 import ScrollReveal from "../components/ScrollReveal";
 import Footer from "../components/Footer";
+import { organizationRef } from "../schema";
+import Navbar from "../components/Navbar";
 import type { Metadata } from "next";
 
 const baseUrl = "https://getbayes.me";
@@ -238,7 +240,8 @@ export default async function TopicPage({
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "GetBayes", item: `${baseUrl}/${locale}` },
-      { "@type": "ListItem", position: 2, name: content.headline, item: canonicalUrl },
+      { "@type": "ListItem", position: 2, name: dict.nav.guides, item: `${baseUrl}${localizedPath("guides", locale)}` },
+      { "@type": "ListItem", position: 3, name: content.headline, item: canonicalUrl },
     ],
   };
 
@@ -251,7 +254,7 @@ export default async function TopicPage({
           description: content.metaDescription,
           url: canonicalUrl,
           serviceType: topic.serviceType,
-          provider: { "@type": "Organization", name: "GetBayes", url: baseUrl },
+          provider: organizationRef,
           areaServed: "Worldwide",
           audience: {
             "@type": "Audience",
@@ -269,7 +272,7 @@ export default async function TopicPage({
             description: content.metaDescription,
             url: canonicalUrl,
             inLanguage: locale,
-            mainEntity: { "@type": "Organization", name: "GetBayes", url: baseUrl },
+            mainEntity: organizationRef,
           }
         : {
             "@context": "https://schema.org",
@@ -280,8 +283,8 @@ export default async function TopicPage({
             datePublished: topic.datePublished,
             dateModified: topic.dateModified,
             inLanguage: locale,
-            author: { "@type": "Organization", name: "GetBayes", url: baseUrl },
-            publisher: { "@type": "Organization", name: "GetBayes", url: baseUrl },
+            author: organizationRef,
+            publisher: organizationRef,
             mainEntityOfPage: canonicalUrl,
           };
 
@@ -295,7 +298,6 @@ export default async function TopicPage({
     })),
   };
 
-  const backToHome = locale === "tr" ? "Ana Sayfaya Dön" : "Back to Home";
   const lastUpdatedLabel = locale === "tr" ? "Son güncelleme" : "Last updated";
   const lastUpdated = new Date(topic.dateModified).toLocaleDateString(
     locale === "tr" ? "tr-TR" : "en-US",
@@ -317,24 +319,21 @@ export default async function TopicPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
 
-      <header className="px-6 py-5">
-        <nav aria-label="Topic page navigation">
-          <a
-            href={`/${locale}`}
-            className="inline-flex items-center gap-2 text-foreground hover:opacity-70 transition-opacity"
-          >
-            <span className="text-lg font-serif font-semibold">GetBayes</span>
-            <span className="text-xs font-sans text-foreground-muted">
-              &larr; {backToHome}
-            </span>
-          </a>
-        </nav>
-      </header>
+      <Navbar lang={locale} nav={dict.nav} />
 
       <main id="main-content" className="flex-1 px-6 py-10">
         <article className="max-w-3xl mx-auto">
-          {/* Answer-first lead */}
-          <ScrollReveal>
+          <nav aria-label="Breadcrumb" className="mb-6 text-sm font-sans text-foreground-muted">
+            <a href={`/${locale}`} className="hover:text-foreground transition-colors">GetBayes</a>
+            <span aria-hidden="true" className="mx-2">/</span>
+            <a href={localizedPath("guides", locale)} className="hover:text-foreground transition-colors">
+              {dict.nav.guides}
+            </a>
+          </nav>
+
+          {/* Answer-first lead. Not wrapped in ScrollReveal: it is the LCP
+              element and must be painted immediately. */}
+          <div>
             <h1 className="text-3xl md:text-4xl font-serif font-semibold text-foreground mb-6 text-balance">
               {content.headline}
             </h1>
@@ -350,7 +349,7 @@ export default async function TopicPage({
                 {renderRichText(paragraph)}
               </p>
             ))}
-          </ScrollReveal>
+          </div>
 
           {/* Audience */}
           <ScrollReveal>

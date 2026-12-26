@@ -14,12 +14,13 @@ This version has breaking changes — APIs, conventions, and file structure may 
 ## Key Patterns
 
 - Scroll animations use `ScrollReveal` wrapper component (`app/[lang]/components/ScrollReveal.tsx`)
-- Hero animation is a continuous CSS loop in `HeroAnimation.tsx`
-- Trust bar numbers use `CountUp` component with `IntersectionObserver` trigger
+- Hero shows an excerpt of the fictional sample report (`HeroReport.tsx`); keep its numbers in sync with `content/topics/sample-report.ts`
+- The strip under the hero lists what ships with every delivery; it mirrors the delivery package in the `kit` repo
 - All animation keyframes live in `app/globals.css`
 - Contact form POSTs to `/api/contact` — in-memory rate limit (3/IP/hour)
 
 ## Content Guidelines
 
 - **Never mention AI** in user-facing copy
+- No counts, rates or percentages about GetBayes without evidence behind them ("100+ analyses" is confirmed by the owner; 98% is **accuracy**, 300 of 304 answers in `kit-benchmark/results/SKOR.txt`, never satisfaction)
 - Tone: professional, warm, collaborative — "your research companion"

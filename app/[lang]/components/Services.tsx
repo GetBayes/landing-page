@@ -1,14 +1,25 @@
-import type { Dictionary } from "../dictionaries";
+import type { Dictionary, Locale } from "../dictionaries";
 import { BarChart3, MessageCircle, Compass, FlaskConical } from "lucide-react";
 import ScrollReveal from "./ScrollReveal";
+import { localizedPath } from "../slugs";
+import { topicLabels, topicPath, type TopicKey } from "../../../content/slugs";
 
 type ServicesProps = {
+  lang: Locale;
   services: Dictionary["services"];
 };
 
+const serviceTopics: TopicKey[] = [
+  "thesis-statistics",
+  "article-statistics",
+  "spss-analysis",
+  "survey-analysis",
+  "pricing",
+];
+
 const supportIcons = [BarChart3, MessageCircle, Compass];
 
-export default function Services({ services }: ServicesProps) {
+export default function Services({ lang, services }: ServicesProps) {
   return (
     <section id="services" className="py-20 md:py-28 bg-background-warm">
       <div className="max-w-6xl mx-auto px-6">
@@ -38,6 +49,18 @@ export default function Services({ services }: ServicesProps) {
                 <p className="text-base font-sans text-foreground-muted leading-relaxed">
                   {services.featured.description}
                 </p>
+                <ul className="flex flex-wrap gap-x-6 gap-y-2 mt-5 list-none">
+                  {serviceTopics.map((key) => (
+                    <li key={key}>
+                      <a
+                        href={topicPath(key, lang)}
+                        className="text-sm font-sans font-medium text-foreground underline underline-offset-4 decoration-border-dark hover:decoration-foreground transition-colors"
+                      >
+                        {topicLabels[key][lang]}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </div>
@@ -67,7 +90,16 @@ export default function Services({ services }: ServicesProps) {
                     <Icon size={20} className="text-foreground" aria-hidden="true" />
                   </div>
                   <h3 className="text-base font-serif font-semibold text-foreground mb-2">
-                    {item.title}
+                    {index === 0 ? (
+                      <a
+                        href={localizedPath("power", lang)}
+                        className="underline underline-offset-4 decoration-border-dark hover:decoration-foreground transition-colors"
+                      >
+                        {item.title}
+                      </a>
+                    ) : (
+                      item.title
+                    )}
                   </h3>
                   <p className="text-sm font-sans text-foreground-muted leading-relaxed">
                     {item.description}

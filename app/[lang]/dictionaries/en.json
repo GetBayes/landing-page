@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "Statistical Analysis for Theses & Academic Research | GetBayes",
-    "description": "Statistical analysis for PhD dissertations, master's theses, and journal articles. Publication-ready reports with tables and charts — analysis in 15 minutes, delivered within hours, even minutes."
+    "description": "Statistical analysis for dissertations, theses and journal articles: justified test selection, publication-ready reports, a written fixed price and free revisions."
   },
   "nav": {
     "howItWorks": "How It Works",
@@ -13,26 +13,65 @@
   },
   "hero": {
     "eyebrow": "Your Academic Research Companion",
-    "headline": "Professional Statistical Analysis for Your Research",
-    "subtext": "From data to publication-ready results. Comprehensive statistical analysis, tables, charts, and reports — analysis in 15 minutes, delivered the same day. Speed is our baseline; our real work is quality that holds up at your defense and under peer review. Revisions are free, and we stay with you until you're genuinely satisfied.",
-    "cta": "Get Started",
-    "ctaSecondary": "Learn More",
+    "headline": "Statistical Analysis for Your Thesis or Article",
+    "subtext": "Send us your data. We clean it, choose the right test and explain why, and deliver a report you can stand behind at your defense and under peer review, the same day. The price is fixed in writing and revisions are free.",
+    "cta": "Get a Free Assessment",
+    "ctaSecondary": "See a sample report",
     "ctaWhatsapp": "Write on WhatsApp"
   },
   "heroPreview": {
-    "label": "Sample Output",
-    "pValue": "p-value: 0.003",
-    "effectSize": "Effect size: 0.82",
-    "power": "Power: 0.95",
-    "status": "Analysis Complete"
+    "label": "Sample report",
+    "note": "Fictional data",
+    "title": "Table 2. Final exam score",
+    "group": "Group",
+    "mean": "Mean (SD)",
+    "rows": [
+      [
+        "Program",
+        "76",
+        "74.8 (11.2)"
+      ],
+      [
+        "Advising",
+        "73",
+        "67.4 (12.6)"
+      ]
+    ],
+    "difference": "Mean difference and 95% CI",
+    "estimate": "+7.4 [3.5, 11.3]",
+    "stats": "d = 0.62 · p < 0.001",
+    "interpretation": "The program group scored higher; the confidence interval excludes zero."
   },
   "trustBar": {
-    "analyses": "Analyses Completed",
-    "analysesCount": "100+",
-    "delivery": "Average Analysis Time",
-    "deliveryTime": "15 min",
-    "satisfaction": "Satisfaction Rate",
-    "satisfactionRate": "98%"
+    "figures": [
+      {
+        "value": "100+",
+        "label": "Analyses completed"
+      },
+      {
+        "value": "98%",
+        "label": "Accuracy: 300 of 304 answers correct in our internal test"
+      }
+    ],
+    "heading": "Every delivery includes",
+    "items": [
+      {
+        "title": "PDF and Word report",
+        "text": "Same content, ready to edit"
+      },
+      {
+        "title": "Every table in Excel",
+        "text": "Easy to move into your thesis template"
+      },
+      {
+        "title": "Methods document",
+        "text": "Why each test was chosen, in writing"
+      },
+      {
+        "title": "Free revisions",
+        "text": "For advisor, committee and reviewer requests"
+      }
+    ]
   },
   "howItWorks": {
     "eyebrow": "How It Works",
@@ -57,9 +96,9 @@
     ]
   },
   "speedQuality": {
-    "eyebrow": "A Question We Hear Often",
-    "headline": "Does Speed Mean Lower Quality?",
-    "subtext": "No — quite the opposite. Statistical analysis doesn't inherently need to take weeks; we built our own tools and standardized process to bring it down to the speed it should actually take. Our speed comes from removing unnecessary waiting, not from skipping steps.",
+    "eyebrow": "Why We're Fast",
+    "headline": "Fast Delivery, Defensible Quality",
+    "subtext": "Statistical analysis doesn't inherently need to take weeks; we built our own tools and standardized process to bring it down to the speed it should actually take. Our speed comes from removing unnecessary waiting, not from skipping steps.",
     "items": [
       {
         "title": "Tools We Built Ourselves",
@@ -150,7 +189,7 @@
       },
       {
         "question": "I've had bad experiences with analysis services before — how is your process different?",
-        "answer": "We hear these stories a lot: prices that grow mid-project, \"no, we don't do that\" answers, consultants unreachable for days, revisions done grudgingly. We built our process as the exact opposite: the price is in writing and never changes, revisions are free, you can reach us at every step, and we look for solutions instead of putting up walls. Our goal isn't to close the job — it's your genuine satisfaction. That approach is where our 98% satisfaction rate comes from."
+        "answer": "We hear these stories a lot: prices that grow mid-project, \"no, we don't do that\" answers, consultants unreachable for days, revisions done grudgingly. We built our process as the exact opposite: the price is in writing and never changes, revisions are free, you can reach us at every step, and we look for solutions instead of putting up walls. Our goal isn't to close the job — it's your genuine satisfaction."
       },
       {
         "question": "How do I get started?",
@@ -292,7 +331,8 @@
       "success": "Request submitted! We'll get back to you shortly with a preliminary assessment and a quote.",
       "error": "Something went wrong. Please try again.",
       "fileTooLarge": "File is too large (max 15 MB each). Please choose a smaller file or send it to us directly.",
-      "fileTooMany": "You can attach up to 5 files."
+      "fileTooMany": "You can attach up to 5 files.",
+      "fileNotice": "At this stage, please remove personal details such as names, ID numbers, phone numbers and patient numbers from your files. To estimate the price, the form and files may be processed by our software and cloud service providers, which may be located abroad."
     }
   },
   "info": {
@@ -364,5 +404,20 @@
     "terms": "Terms of Service",
     "powerAnalysis": "Power Analysis & Sample Size",
     "powerCalculator": "Free Power Analysis Calculator"
+  },
+  "explore": {
+    "eyebrow": "By Field",
+    "headline": "Every Field Has Its Own Statistics",
+    "subtext": "See the thesis designs, common tests and committee questions typical of your field.",
+    "whereLink": "Where to get it done",
+    "fields": {
+      "medicine": "Medicine & Biostatistics",
+      "dentistry": "Dentistry",
+      "nursing": "Nursing",
+      "psychology": "Psychology",
+      "education": "Education"
+    },
+    "guidesHeading": "Guides researchers need most",
+    "allGuides": "All guides"
   }
 }

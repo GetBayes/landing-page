@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "İstatistik Analiz Hizmeti — Tez, Makale ve SPSS Analizi | GetBayes",
-    "description": "Doktora, yüksek lisans ve tıpta uzmanlık tezleri için istatistik analiz hizmeti. SPSS analizi, güç analizi, örneklem hesaplama — analiz 15 dakikada, teslim saatler hatta dakikalar içinde."
+    "description": "Doktora, yüksek lisans ve uzmanlık tezleri ile makaleler için istatistik analizi. Gerekçeli test seçimi, yayına hazır rapor, yazılı fiyat, ücretsiz revizyon."
   },
   "nav": {
     "howItWorks": "Nasıl Çalışır",
@@ -13,26 +13,65 @@
   },
   "hero": {
     "eyebrow": "Akademik Araştırma Yol Arkadaşınız",
-    "headline": "Araştırmanız İçin Profesyonel İstatistiksel Analiz",
-    "subtext": "Veriden yayına hazır sonuçlara. Akademik veri analizi, tablolar, grafikler ve raporlar — analiz 15 dakikada, teslim aynı gün. Hız bizde standart; asıl işimiz savunmada ve hakem karşısında ayakta kalan kalite. Revizyonlar ücretsiz, siz tatmin olana kadar yanınızdayız.",
-    "cta": "Hemen Başla",
-    "ctaSecondary": "Daha Fazla Öğren",
+    "headline": "Tez ve Makaleniz İçin İstatistik Analizi",
+    "subtext": "Verinizi gönderin; temizleyelim, doğru testi gerekçesiyle seçelim, savunmada ve hakem karşısında arkasında durabileceğiniz raporu aynı gün teslim edelim. Fiyat baştan yazılı, revizyonlar ücretsiz.",
+    "cta": "Ücretsiz Ön Değerlendirme Al",
+    "ctaSecondary": "Örnek raporu inceleyin",
     "ctaWhatsapp": "WhatsApp ile Yazın"
   },
   "heroPreview": {
-    "label": "Örnek Çıktı",
-    "pValue": "p-değeri: 0.003",
-    "effectSize": "Etki büyüklüğü: 0.82",
-    "power": "Güç: 0.95",
-    "status": "Analiz Tamamlandı"
+    "label": "Örnek rapor",
+    "note": "Kurgusal veri",
+    "title": "Tablo 2. Final sınavı puanı",
+    "group": "Grup",
+    "mean": "Ort (SS)",
+    "rows": [
+      [
+        "Program",
+        "76",
+        "74,8 (11,2)"
+      ],
+      [
+        "Danışmanlık",
+        "73",
+        "67,4 (12,6)"
+      ]
+    ],
+    "difference": "Ortalama fark ve %95 GA",
+    "estimate": "+7,4 [3,5; 11,3]",
+    "stats": "d = 0,62 · p < 0,001",
+    "interpretation": "Program grubunun puanı daha yüksektir; güven aralığı sıfırı içermez."
   },
   "trustBar": {
-    "analyses": "Tamamlanan Analiz",
-    "analysesCount": "100+",
-    "delivery": "Ortalama Analiz Süresi",
-    "deliveryTime": "15 dk",
-    "satisfaction": "Memnuniyet Oranı",
-    "satisfactionRate": "%98"
+    "figures": [
+      {
+        "value": "100+",
+        "label": "Tamamlanan analiz"
+      },
+      {
+        "value": "%98",
+        "label": "Doğruluk: iç testimizde 304 yanıtın 300'ü doğru"
+      }
+    ],
+    "heading": "Her teslimatta",
+    "items": [
+      {
+        "title": "PDF ve Word rapor",
+        "text": "Aynı içerik, düzenlemeye hazır"
+      },
+      {
+        "title": "Excel'de tüm tablolar",
+        "text": "Tez şablonunuza taşımanız için"
+      },
+      {
+        "title": "Yöntem belgesi",
+        "text": "Her testin neden seçildiği yazılı"
+      },
+      {
+        "title": "Ücretsiz revizyon",
+        "text": "Danışman, jüri ve hakem istekleri için"
+      }
+    ]
   },
   "howItWorks": {
     "eyebrow": "Nasıl Çalışır",
@@ -57,9 +96,9 @@
     ]
   },
   "speedQuality": {
-    "eyebrow": "Sık Sorulan Bir Soru",
-    "headline": "Hız Bizi Kalitesiz mi Yapıyor?",
-    "subtext": "Hayır — tam tersi. İstatistiksel analiz, aslında haftalarca sürmesi gereken bir iş değil; biz kendi geliştirdiğimiz araçlar ve standartlaştırdığımız süreçle bu işi olması gereken hıza kavuşturduk. Hızımız atladığımız adımlardan değil, ortadan kaldırdığımız gereksiz beklemeden geliyor.",
+    "eyebrow": "Nasıl Hızlıyız?",
+    "headline": "Hızlı Teslim, Savunulabilir Kalite",
+    "subtext": "İstatistiksel analiz, aslında haftalarca sürmesi gereken bir iş değil; kendi geliştirdiğimiz araçlar ve standartlaştırdığımız süreçle bu işi olması gereken hıza kavuşturduk. Hızımız atladığımız adımlardan değil, ortadan kaldırdığımız gereksiz beklemeden geliyor.",
     "items": [
       {
         "title": "Kendi Geliştirdiğimiz Araçlar",
@@ -158,7 +197,7 @@
       },
       {
         "question": "Daha önce analiz hizmetlerinde kötü deneyim yaşadım — sizde süreç nasıl işliyor?",
-        "answer": "Bu tür deneyimleri çok duyuyoruz: işin ortasında artan fiyatlar, \"yok, onu yapmayız\" cevapları, günlerce ulaşılamayan danışmanlar, isteksizce yapılan revizyonlar. Biz süreci tam tersi şekilde kurduk: fiyat baştan yazılıdır ve değişmez, revizyonlar ücretsizdir, her aşamada bize ulaşabilirsiniz ve isteklerinize duvar örmek yerine çözüm ararız. Amacımız işi kapatmak değil, gerçekten tatmin olmanız — %98 memnuniyet oranının kaynağı bu yaklaşım."
+        "answer": "Bu tür deneyimleri çok duyuyoruz: işin ortasında artan fiyatlar, \"yok, onu yapmayız\" cevapları, günlerce ulaşılamayan danışmanlar, isteksizce yapılan revizyonlar. Biz süreci tam tersi şekilde kurduk: fiyat baştan yazılıdır ve değişmez, revizyonlar ücretsizdir, her aşamada bize ulaşabilirsiniz ve isteklerinize duvar örmek yerine çözüm ararız. Amacımız işi kapatmak değil, gerçekten tatmin olmanız."
       },
       {
         "question": "Nasıl başlarım?",
@@ -300,7 +339,8 @@
       "success": "Talebiniz gönderildi! Ön değerlendirme ve fiyat için en kısa sürede size döneceğiz.",
       "error": "Bir hata oluştu. Lütfen tekrar deneyin.",
       "fileTooLarge": "Dosya çok büyük (her biri en fazla 15 MB). Lütfen daha küçük bir dosya seçin veya bize doğrudan gönderin.",
-      "fileTooMany": "En fazla 5 dosya ekleyebilirsiniz."
+      "fileTooMany": "En fazla 5 dosya ekleyebilirsiniz.",
+      "fileNotice": "Lütfen bu aşamada dosyalarınızdan ad, T.C. kimlik no, telefon ve hasta numarası gibi kişisel bilgileri çıkarın. Fiyat tahmini için form ve dosyalar, yurt dışında da bulunabilen yazılım ve bulut hizmet sağlayıcılarımızda işlenebilir."
     }
   },
   "info": {
@@ -372,5 +412,20 @@
     "terms": "Kullanım Koşulları",
     "powerAnalysis": "Güç Analizi Hesaplama",
     "powerCalculator": "Ücretsiz Power Analizi Hesaplayıcı"
+  },
+  "explore": {
+    "eyebrow": "Alanınıza Göre",
+    "headline": "Her Alanın İstatistiği Farklıdır",
+    "subtext": "Kendi alanınızdaki tez tasarımlarını, sık kullanılan testleri ve jürilerin sorduğu soruları inceleyin.",
+    "whereLink": "Nereden yaptırmalı?",
+    "fields": {
+      "medicine": "Tıp ve Biyoistatistik",
+      "dentistry": "Diş Hekimliği",
+      "nursing": "Hemşirelik",
+      "psychology": "Psikoloji",
+      "education": "Eğitim Bilimleri"
+    },
+    "guidesHeading": "En çok ihtiyaç duyulan rehberler",
+    "allGuides": "Tüm rehberler"
   }
 }

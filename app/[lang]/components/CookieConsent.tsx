@@ -63,9 +63,9 @@ export default function CookieConsent({ lang, gaId, copy }: Props) {
           role="dialog"
           aria-live="polite"
           aria-label={copy.privacy}
-          className="fixed bottom-4 left-4 right-4 sm:right-auto sm:max-w-md z-50 bg-background border border-border-dark rounded-xl shadow-lg p-5"
+          className="fixed bottom-4 left-4 right-24 z-50 max-w-4xl bg-background border border-border-dark rounded-xl shadow-lg px-4 py-3 flex flex-col md:flex-row md:items-center gap-3 md:gap-6"
         >
-          <p className="text-sm text-foreground-muted leading-relaxed mb-4">
+          <p className="text-xs md:text-sm text-foreground-muted leading-relaxed">
             {copy.message}{" "}
             <Link
               href={localizedPath("privacy", lang)}
@@ -74,16 +74,16 @@ export default function CookieConsent({ lang, gaId, copy }: Props) {
               {copy.privacy}
             </Link>
           </p>
-          <div className="flex gap-3">
+          <div className="flex gap-2 shrink-0">
             <button
               onClick={() => choose("granted")}
-              className="inline-flex items-center justify-center px-5 py-2 bg-accent text-accent-foreground font-sans font-medium text-sm rounded-lg hover:opacity-90 transition-opacity"
+              className="inline-flex items-center justify-center px-4 py-2 bg-accent text-accent-foreground font-sans font-medium text-sm rounded-lg hover:opacity-90 transition-opacity"
             >
               {copy.accept}
             </button>
             <button
               onClick={() => choose("denied")}
-              className="inline-flex items-center justify-center px-5 py-2 border border-border-dark text-foreground font-sans font-medium text-sm rounded-lg hover:bg-background-warm transition-colors"
+              className="inline-flex items-center justify-center px-4 py-2 border border-border-dark text-foreground font-sans font-medium text-sm rounded-lg hover:bg-background-warm transition-colors"
             >
               {copy.decline}
             </button>

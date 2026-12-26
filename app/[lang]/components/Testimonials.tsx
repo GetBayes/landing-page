@@ -8,7 +8,7 @@ type TestimonialsProps = {
 
 export default function Testimonials({ testimonials }: TestimonialsProps) {
   return (
-    <section id="testimonials" aria-label="Testimonials" className="py-20 md:py-28 bg-background-warm">
+    <section id="testimonials" aria-label="Testimonials" className="py-20 md:py-28 bg-background">
       <div className="max-w-6xl mx-auto px-6">
         {/* Heading */}
         <ScrollReveal>
@@ -26,7 +26,7 @@ export default function Testimonials({ testimonials }: TestimonialsProps) {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {testimonials.items.map((item, i) => (
             <ScrollReveal key={item.name} delay={i * 100}>
-              <div className="bg-background border border-border rounded-xl p-8 flex flex-col items-center text-center h-full">
+              <div className="bg-background-warm border border-border rounded-xl p-8 flex flex-col items-center text-center h-full">
                 <Quote size={32} className="text-border-dark mb-6" />
                 <p className="text-sm font-sans text-foreground-muted italic mb-6 leading-relaxed">
                   &ldquo;{item.quote}&rdquo;

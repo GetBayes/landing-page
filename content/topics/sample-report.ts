@@ -4,7 +4,7 @@ const sampleReport: Topic = {
   key: "sample-report",
   kind: "guide",
   datePublished: "2026-07-10",
-  dateModified: "2026-07-10",
+  dateModified: "2026-12-26",
   related: ["about-us", "article-statistics", "thesis-statistics", "health-use-cases"],
   locales: {
     tr: {
@@ -54,16 +54,16 @@ const sampleReport: Topic = {
           columns: ["Grup", "n", "Final Sınavı Puanı, Ort (SS)", "Gruplar Arası Fark", "%95 GA", "d"],
           rows: [
             ["Program", "76", "74,8 (11,2)", "—", "—", "—"],
-            ["Standart Danışmanlık", "73", "67,4 (12,6)", "+7,4", "3,6; 11,2", "0,52"],
+            ["Standart Danışmanlık", "73", "67,4 (12,6)", "+7,4", "3,5; 11,3", "0,62"],
           ],
         },
         {
           type: "bullets",
           heading: "Temel Bulgular (Örnek)",
           items: [
-            "Final sınavı puanında programa katılan grup lehine 7,4 puanlık, orta düzeyde etki büyüklüğüne (d = 0,52) karşılık gelen bir fark bulunmuştur (p = 0,003).",
-            "Sınav kaygısı envanteri puanında program grubunda 9,8 puanlık ek düşüş gözlenmiştir (d = −0,61; p < 0,001).",
-            "Dönem sonu not ortalamasındaki değişim gruplar arasında anlamlı farklılaşmamıştır (fark = +0,08; d = 0,15; p = 0,22) — bu bulgu, anlamlı çıkmasa da raporda olduğu gibi sunulur.",
+            "Final sınavı puanında programa katılan grup lehine 7,4 puanlık, orta düzeyde etki büyüklüğüne (d = 0,62) karşılık gelen bir fark bulunmuştur (p < 0,001).",
+            "Sınav kaygısı envanteri puanında program grubunda 5,9 puanlık ek düşüş gözlenmiştir (d = −0,61; p < 0,001).",
+            "Dönem sonu not ortalamasındaki değişim gruplar arasında anlamlı farklılaşmamıştır (fark = +0,08; d = 0,15; p = 0,36) — bu bulgu, anlamlı çıkmasa da raporda olduğu gibi sunulur.",
             "Programa 6 ve üzeri seansa katılanlar, daha az katılanlara kıyasla final sınavında ortalama 4,1 puan daha fazla iyileşme göstermiştir; bu doz-yanıt örüntüsü ayrı bir paragrafta yorumlanmıştır.",
           ],
         },
@@ -71,7 +71,7 @@ const sampleReport: Topic = {
           type: "paragraphs",
           heading: "Rapor gerçekte neyi içeriyor?",
           body: [
-            "Yukarıdaki tablolardaki her sayı, elle girilmiş bir değer değil — analiz kodundan doğrudan üretilir; bu, gerçek raporlarımızda da değişmeyen bir kural. Teslim ettiğimiz paket üç parçadan oluşur: markalı PDF rapor, aynı raporun Word (.docx) hâli ve — talep varsa — kullanılan yöntemlerin gerekçesini ve olası sınırlılıkları ayrıntılandıran ayrı bir teknik/uyarı dokümanı.",
+            "Yukarıdaki tablolardaki her sayı, elle girilmiş bir değer değil — analiz kodundan doğrudan üretilir; bu, gerçek raporlarımızda da değişmeyen bir kural. Teslim ettiğimiz paket dört parçadan oluşur: markalı PDF rapor, aynı raporun Word (.docx) hâli, tüm tabloları içeren tek bir Excel dosyası ve her yöntemin gerekçesini, varsayım kontrollerini ve sınırlılıkları açıklayan ayrı bir yöntem belgesi.",
             "Yöntem bölümünde her test seçiminin nedeni yazılıdır (\"neden ANCOVA, neden bu düzeltme\" gibi); varsayım kontrolleri (normallik, varyans homojenliği) sonuç tablolarından önce ayrı bir notta özetlenir. Anlamlı çıkmayan bulgular gizlenmez, olduğu gibi raporlanır — yukarıdaki not ortalaması bulgusu gibi.",
           ],
         },
@@ -86,7 +86,7 @@ const sampleReport: Topic = {
         {
           question: "Rapor sadece PDF olarak mı geliyor?",
           answer:
-            "Hayır. Standart teslimat markalı PDF rapor ve aynı içeriğin Word (.docx) hâlini içerir; danışman veya jüri için ek teknik/uyarı dokümanı talep edebilirsiniz.",
+            "Hayır. Her teslimatta markalı PDF rapor, aynı içeriğin Word (.docx) hâli, tüm tabloların bulunduğu bir Excel dosyası ve danışmanınıza veya jürinize gösterebileceğiniz bir yöntem belgesi yer alır.",
         },
         {
           question: "Benim çalışmam bu kadar karmaşık değil, yine de bu formatta mı hazırlanır?",
@@ -164,16 +164,16 @@ const sampleReport: Topic = {
           columns: ["Group", "n", "Final Exam Score, Mean (SD)", "Between-Group Difference", "95% CI", "d"],
           rows: [
             ["Program", "76", "74.8 (11.2)", "—", "—", "—"],
-            ["Standard Advising", "73", "67.4 (12.6)", "+7.4", "3.6; 11.2", "0.52"],
+            ["Standard Advising", "73", "67.4 (12.6)", "+7.4", "3.5; 11.3", "0.62"],
           ],
         },
         {
           type: "bullets",
           heading: "Key Findings (Sample)",
           items: [
-            "Final exam scores favored the program group by 7.4 points, a moderate effect size (d = 0.52; p = 0.003).",
-            "The program group showed an additional 9.8-point drop in test-anxiety inventory scores (d = −0.61; p < 0.001).",
-            "Change in term GPA did not differ significantly between groups (difference = +0.08; d = 0.15; p = 0.22) — a non-significant finding, reported exactly as it appears here.",
+            "Final exam scores favored the program group by 7.4 points, a moderate effect size (d = 0.62; p < 0.001).",
+            "The program group showed an additional 5.9-point drop in test-anxiety inventory scores (d = −0.61; p < 0.001).",
+            "Change in term GPA did not differ significantly between groups (difference = +0.08; d = 0.15; p = 0.36) — a non-significant finding, reported exactly as it appears here.",
             "Students attending 6+ sessions improved 4.1 points more on the final exam than those attending fewer — this dose-response pattern gets its own paragraph in the discussion.",
           ],
         },
@@ -181,7 +181,7 @@ const sampleReport: Topic = {
           type: "paragraphs",
           heading: "What the report actually contains",
           body: [
-            "Every number in the tables above is generated straight from the analysis code, not typed in by hand — that rule never changes, in this example or in a real delivery. What ships is three pieces: a branded PDF report, the same report as a Word (.docx) file, and — on request — a separate technical/notes document detailing the reasoning behind each method choice and any caveats.",
+            "Every number in the tables above is generated straight from the analysis code, not typed in by hand — that rule never changes, in this example or in a real delivery. What ships is four pieces: a branded PDF report, the same report as a Word (.docx) file, one Excel workbook with every table, and a separate methods document covering the reasoning, assumption checks and limitations behind each analysis.",
             "The methods section states the reason for every test choice (\"why ANCOVA, why this correction\"); assumption checks (normality, homogeneity of variance) are summarized in a note ahead of the results tables. Non-significant findings aren't hidden — they're reported as they are, like the GPA result above.",
           ],
         },
@@ -196,7 +196,7 @@ const sampleReport: Topic = {
         {
           question: "Does the report only come as a PDF?",
           answer:
-            "No. The standard delivery includes a branded PDF report and the same content as a Word (.docx) file; you can request an additional technical/notes document for your advisor or committee.",
+            "No. Every delivery includes a branded PDF report, the same content as a Word (.docx) file, an Excel workbook with every table, and a methods document you can show your advisor or committee.",
         },
         {
           question: "My study is much simpler than this — does it still come in this format?",

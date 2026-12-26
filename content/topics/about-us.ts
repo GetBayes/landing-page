@@ -4,11 +4,11 @@ const aboutUs: Topic = {
   key: "about-us",
   kind: "about",
   datePublished: "2026-07-08",
-  dateModified: "2026-07-10",
+  dateModified: "2026-12-26",
   related: ["thesis-statistics", "health-use-cases", "find-statistician", "sample-report", "analysis-process-case"],
   locales: {
     tr: {
-      metaTitle: "Biz Kimiz? Veri Analizi Uzmanı Ekip — GetBayes | GetBayes",
+      metaTitle: "Biz Kimiz? Veri Analizi Uzmanı Ekip | GetBayes",
       metaDescription:
         "GetBayes: akademik araştırmalar için istatistik analizi yapan veri analizi uzmanı ekip. Neden bu işi yapıyoruz, nasıl çalışıyoruz, bizi farklı kılan nedir — tanışın.",
       headline: "Biz Kimiz?",

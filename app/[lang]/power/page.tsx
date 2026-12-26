@@ -1,3 +1,4 @@
+import { organizationRef } from "../schema";
 import { getDictionary, hasLocale, type Locale } from "../dictionaries";
 import Footer from "../components/Footer";
 import { localizedPath } from "../slugs";
@@ -103,11 +104,7 @@ export default async function PowerPage({
     "@type": "Service",
     name: power.headline,
     description: power.subtext,
-    provider: {
-      "@type": "Organization",
-      name: "GetBayes",
-      url: baseUrl,
-    },
+    provider: organizationRef,
     serviceType: "Power Analysis",
     areaServed: "Worldwide",
   };

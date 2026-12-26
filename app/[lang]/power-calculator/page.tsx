@@ -1,3 +1,4 @@
+import { organizationRef } from "../schema";
 import { getDictionary, hasLocale, type Locale } from "../dictionaries";
 import { localizedPath } from "../slugs";
 import { notFound } from "next/navigation";
@@ -182,7 +183,7 @@ export default async function PowerCalculatorPage({
     operatingSystem: "Any",
     url: canonical,
     offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
-    provider: { "@type": "Organization", name: "GetBayes", url: baseUrl },
+    provider: organizationRef,
   };
   const faqSchema = {
     "@context": "https://schema.org",

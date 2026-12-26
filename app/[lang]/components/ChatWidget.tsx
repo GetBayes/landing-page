@@ -107,9 +107,6 @@ export default function ChatWidget({ chatWidget }: ChatWidgetProps) {
                 {chatWidget.aiDesc}
               </p>
             </div>
-            <span className="ml-auto shrink-0 text-[10px] font-sans font-medium uppercase tracking-wider bg-foreground/10 text-foreground-muted px-2 py-0.5 rounded-full">
-              Soon
-            </span>
           </div>
         </div>
       </div>

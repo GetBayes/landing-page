@@ -230,6 +230,10 @@ export default function StatsForm({ form }: StatsFormProps) {
           />
         </div>
 
+        <p className="border-l-2 border-foreground pl-4 text-sm font-sans text-foreground leading-relaxed">
+          {form.fileNotice}
+        </p>
+
         <FileField
           id="stats-data"
           label={form.dataFile}

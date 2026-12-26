@@ -17,18 +17,23 @@ type NavbarProps = {
     faq: string;
     contact: string;
   };
+  // Section links are homepage anchors: bare fragments there, prefixed with
+  // the homepage path everywhere else (same convention as Footer).
+  onHomepage?: boolean;
 };
 
-export default function Navbar({ lang, nav }: NavbarProps) {
+export default function Navbar({ lang, nav, onHomepage = false }: NavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const section = (anchor: string) => (onHomepage ? anchor : `/${lang}${anchor}`);
+
   const navLinks = [
-    { key: "howItWorks", href: "#how-it-works" },
-    { key: "services", href: "#services" },
+    { key: "howItWorks", href: section("#how-it-works") },
+    { key: "services", href: section("#services") },
     { key: "guides", href: localizedPath("guides", lang) },
     { key: "about", href: topicPath("about-us", lang) },
-    { key: "faq", href: "#faq" },
-    { key: "contact", href: "#contact" },
+    { key: "faq", href: section("#faq") },
+    { key: "contact", href: section("#contact") },
   ] as const;
 
   return (

@@ -1,3 +1,4 @@
+import { organizationRef } from "../schema";
 import { getDictionary, hasLocale, type Locale } from "../dictionaries";
 import Footer from "../components/Footer";
 import { localizedPath } from "../slugs";
@@ -105,11 +106,7 @@ export default async function StatsRequestPage({
     "@type": "Service",
     name: stats.headline,
     description: stats.subtext,
-    provider: {
-      "@type": "Organization",
-      name: "GetBayes",
-      url: baseUrl,
-    },
+    provider: organizationRef,
     serviceType: "Statistical Analysis",
     areaServed: "Worldwide",
   };

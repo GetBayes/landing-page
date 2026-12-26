@@ -1,7 +1,8 @@
 import type { Dictionary, Locale } from "../dictionaries";
 import { MessageCircle } from "lucide-react";
-import HeroAnimation from "./HeroAnimation";
-import CountUp from "./CountUp";
+import HeroReport from "./HeroReport";
+import { localizedPath } from "../slugs";
+import { topicPath } from "../../../content/slugs";
 
 type HeroProps = {
   lang: Locale;
@@ -10,12 +11,11 @@ type HeroProps = {
   trustBar: Dictionary["trustBar"];
 };
 
-export default function Hero({ lang, hero, trustBar }: HeroProps) {
-  const isTr = lang === "tr";
+export default function Hero({ lang, hero, heroPreview, trustBar }: HeroProps) {
   return (
     <section aria-label="Hero" className="bg-gradient-to-b from-background to-background-warm">
       {/* Split hero */}
-      <div className="max-w-6xl mx-auto px-6 py-20 md:py-28 flex flex-col md:flex-row items-center gap-12 md:gap-16">
+      <div className="max-w-6xl mx-auto px-6 py-14 md:py-20 flex flex-col md:flex-row items-center gap-12 md:gap-16">
         {/* Left column - text */}
         <div className="flex-1 text-center md:text-left">
           <p className="text-xs font-sans uppercase tracking-[0.2em] text-foreground-muted mb-4">
@@ -29,7 +29,7 @@ export default function Hero({ lang, hero, trustBar }: HeroProps) {
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
             <a
-              href="#contact"
+              href={localizedPath("info", lang)}
               className="inline-flex items-center justify-center px-8 py-3 bg-accent text-accent-foreground font-sans font-medium rounded-lg hover:opacity-90 transition-opacity"
             >
               {hero.cta}
@@ -45,40 +45,41 @@ export default function Hero({ lang, hero, trustBar }: HeroProps) {
             </a>
           </div>
           <a
-            href="#how-it-works"
-            className="inline-flex items-center justify-center text-sm font-sans text-foreground-muted hover:text-foreground transition-colors mt-2 mx-auto md:mx-0"
+            href={topicPath("sample-report", lang)}
+            className="inline-flex items-center justify-center text-sm font-sans text-foreground-muted hover:text-foreground transition-colors mt-4 mx-auto md:mx-0"
           >
             {hero.ctaSecondary} →
           </a>
         </div>
 
-        {/* Right column - animated preview */}
-        <HeroAnimation />
+        {/* Right column - excerpt from the public sample report */}
+        <HeroReport preview={heroPreview} />
       </div>
 
-      {/* Trust bar with count-up */}
+      {/* Track record, then what ships with every delivery */}
       <div className="border-t border-border">
-        <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-center gap-8 sm:gap-16">
-          <div className="text-center">
-            <p className="text-2xl font-serif font-semibold text-foreground">
-              <CountUp end={100} suffix="+" />
-            </p>
-            <p className="text-sm font-sans text-foreground-muted mt-1">{trustBar.analyses}</p>
-          </div>
-          <div className="hidden sm:block w-px h-10 bg-border-dark" />
-          <div className="text-center">
-            <p className="text-2xl font-serif font-semibold text-foreground">
-              <CountUp end={15} suffix={isTr ? " dk" : " min"} />
-            </p>
-            <p className="text-sm font-sans text-foreground-muted mt-1">{trustBar.delivery}</p>
-          </div>
-          <div className="hidden sm:block w-px h-10 bg-border-dark" />
-          <div className="text-center">
-            <p className="text-2xl font-serif font-semibold text-foreground">
-              {isTr ? <CountUp end={98} prefix="%" /> : <CountUp end={98} suffix="%" />}
-            </p>
-            <p className="text-sm font-sans text-foreground-muted mt-1">{trustBar.satisfaction}</p>
-          </div>
+        <div className="max-w-6xl mx-auto px-6 py-10">
+          <dl className="flex flex-col sm:flex-row gap-x-16 gap-y-6 mb-10">
+            {trustBar.figures.map((figure) => (
+              <div key={figure.value} className="flex items-center gap-4">
+                <dt className="order-2 text-sm font-sans text-foreground-muted max-w-[15rem]">
+                  {figure.label}
+                </dt>
+                <dd className="text-4xl font-serif font-semibold text-foreground">{figure.value}</dd>
+              </div>
+            ))}
+          </dl>
+          <h2 className="text-base font-sans font-semibold text-foreground mb-6">
+            {trustBar.heading}
+          </h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-6 list-none">
+            {trustBar.items.map((item) => (
+              <li key={item.title}>
+                <p className="text-lg font-serif font-semibold text-foreground">{item.title}</p>
+                <p className="text-sm font-sans text-foreground-muted mt-1">{item.text}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

@@ -54,13 +54,14 @@ const contentEn = {
     {
       title: "3. Data Sharing",
       paragraphs: [
-        "We do not sell, trade, or rent your personal information to third parties. Your data may be processed by our email delivery provider (Resend) solely for the purpose of delivering our communications to you. If you consent to analytics cookies, anonymized usage data is processed by Google Analytics. We do not share your research data or analysis results with anyone outside of GetBayes.",
+        "We do not sell, trade, or rent your personal information to third parties. Your data may be processed by our email delivery provider (Resend) solely for the purpose of delivering our communications to you. If you consent to analytics cookies, anonymized usage data is processed by Google Analytics. We do not share your research data or analysis results with anyone other than our service providers.",
       ],
     },
     {
       title: "4. Project and Research Data",
       paragraphs: [
-        "When you engage us for a statistical analysis project, you may send us a dataset (e.g., an Excel, SPSS, or CSV file) and related research materials. This project data is used solely to perform the analysis you requested, is never used for any other purpose, is never used to train any model, and is never shared with any third party.",
+        "When you engage us for a statistical analysis project, you may send us a dataset (e.g., an Excel, SPSS, or CSV file) and related research materials. This project data is used solely to perform the analysis you requested, is never used for any other purpose, is never used to train any model, and is not shared with third parties other than our service providers.",
+        "The information and files you submit through the analysis request form may be processed by our software and cloud service providers, which may be located abroad, in order to estimate the price. Please do not include personal data such as names, ID numbers or patient numbers in those files.",
         "Access to project data is limited to the analyst(s) assigned to your engagement. See \"8. Data Retention\" below for how long project data is kept and how to request its deletion.",
       ],
     },
@@ -123,13 +124,14 @@ const contentTr = {
     {
       title: "3. Veri Paylaşımı",
       paragraphs: [
-        "Kişisel bilgilerinizi üçüncü taraflara satmıyor, takas etmiyor veya kiralamıyoruz. Verileriniz, yalnızca iletişimlerimizi size ulaştırmak amacıyla e-posta hizmet sağlayıcımız (Resend) tarafından işlenebilir. Analiz çerezlerine onay verirseniz, anonimleştirilmiş kullanım verileri Google Analytics tarafından işlenir. Araştırma verilerinizi veya analiz sonuçlarınızı GetBayes dışında kimseyle paylaşmıyoruz.",
+        "Kişisel bilgilerinizi üçüncü taraflara satmıyor, takas etmiyor veya kiralamıyoruz. Verileriniz, yalnızca iletişimlerimizi size ulaştırmak amacıyla e-posta hizmet sağlayıcımız (Resend) tarafından işlenebilir. Analiz çerezlerine onay verirseniz, anonimleştirilmiş kullanım verileri Google Analytics tarafından işlenir. Araştırma verilerinizi veya analiz sonuçlarınızı hizmet sağlayıcılarımız dışında kimseyle paylaşmıyoruz.",
       ],
     },
     {
       title: "4. Proje ve Araştırma Verisi",
       paragraphs: [
-        "Bizden istatistiksel analiz hizmeti talep ettiğinizde bize bir veri seti (ör. Excel, SPSS veya CSV dosyası) ve ilgili araştırma materyallerini gönderebilirsiniz. Bu proje verisi yalnızca talep ettiğiniz analizi gerçekleştirmek için kullanılır, başka hiçbir amaçla kullanılmaz, herhangi bir modelin eğitiminde kullanılmaz ve hiçbir üçüncü tarafla paylaşılmaz.",
+        "Bizden istatistiksel analiz hizmeti talep ettiğinizde bize bir veri seti (ör. Excel, SPSS veya CSV dosyası) ve ilgili araştırma materyallerini gönderebilirsiniz. Bu proje verisi yalnızca talep ettiğiniz analizi gerçekleştirmek için kullanılır, başka hiçbir amaçla kullanılmaz, herhangi bir modelin eğitiminde kullanılmaz ve hizmet sağlayıcılarımız dışında üçüncü taraflarla paylaşılmaz.",
+        "Analiz talep formundan gönderdiğiniz bilgiler ve dosyalar, fiyat tahmini için yurt dışında da bulunabilen yazılım ve bulut hizmet sağlayıcılarımız tarafından işlenebilir. Lütfen bu dosyalara ad, T.C. kimlik no veya hasta numarası gibi kişisel veriler koymayın.",
         "Proje verisine erişim, projenize atanan analist(ler) ile sınırlıdır. Proje verisinin ne kadar süre saklandığı ve nasıl silinmesini talep edebileceğiniz için aşağıdaki \"8. Veri Saklama\" bölümüne bakınız.",
       ],
     },
@@ -230,7 +232,7 @@ export default async function PrivacyPage({
             {dict.legal.privacyTitle}
           </h1>
           <p className="text-sm font-sans text-foreground-muted mb-10">
-            {dict.legal.lastUpdated}: 2026-07-10
+            {dict.legal.lastUpdated}: 2026-12-26
           </p>
 
           <div className="space-y-8">

@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import HowItWorks from "./components/HowItWorks";
 import SpeedQuality from "./components/SpeedQuality";
+import Explore from "./components/Explore";
 import Services from "./components/Services";
 import FAQ from "./components/FAQ";
 import Testimonials from "./components/Testimonials";
@@ -73,7 +74,7 @@ export default async function Home({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       ))}
-      <Navbar lang={lang as Locale} nav={dict.nav} />
+      <Navbar lang={lang as Locale} nav={dict.nav} onHomepage />
       <main id="main-content">
         <Hero
           lang={lang as Locale}
@@ -82,10 +83,11 @@ export default async function Home({
           trustBar={dict.trustBar}
         />
         <HowItWorks howItWorks={dict.howItWorks} />
+        <Services lang={lang as Locale} services={dict.services} />
+        <Explore lang={lang as Locale} explore={dict.explore} />
         <SpeedQuality lang={lang as Locale} speedQuality={dict.speedQuality} />
-        <Services services={dict.services} />
-        <FAQ faq={dict.faq} />
         <Testimonials testimonials={dict.testimonials} />
+        <FAQ faq={dict.faq} />
         <Contact contact={dict.contact} />
       </main>
       <Footer lang={lang as Locale} nav={dict.nav} footer={dict.footer} onHomepage />

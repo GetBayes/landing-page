@@ -1,3 +1,4 @@
+import { organizationRef } from "../schema";
 import { getDictionary, hasLocale, type Locale } from "../dictionaries";
 import Footer from "../components/Footer";
 import { localizedPath } from "../slugs";
@@ -103,11 +104,7 @@ export default async function InfoPage({
     "@type": "Service",
     name: info.headline,
     description: info.subtext,
-    provider: {
-      "@type": "Organization",
-      name: "GetBayes",
-      url: baseUrl,
-    },
+    provider: organizationRef,
     serviceType: "Statistical Consulting",
     areaServed: "Worldwide",
   };

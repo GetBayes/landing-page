@@ -29,7 +29,7 @@ export default function LanguageToggle({ currentLang }: { currentLang: Locale })
       <span className="text-border-dark" aria-hidden="true">|</span>
       <button
         onClick={() => switchLocale("tr")}
-        aria-label="Turkceye gecis yap"
+        aria-label="Türkçeye geç"
         aria-current={currentLang === "tr" ? "true" : undefined}
         className={`px-2 py-1 rounded transition-colors ${
           currentLang === "tr"

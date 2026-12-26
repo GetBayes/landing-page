@@ -11,7 +11,7 @@ type FAQProps = {
 // keeps the accordion behavior without any client-side state.
 export default function FAQ({ faq }: FAQProps) {
   return (
-    <section id="faq" className="py-20 md:py-28 bg-background">
+    <section id="faq" className="py-20 md:py-28 bg-background-warm">
       <div className="max-w-3xl mx-auto px-6">
         {/* Heading */}
         <ScrollReveal>
@@ -31,7 +31,7 @@ export default function FAQ({ faq }: FAQProps) {
           {faq.items.map((item, index) => (
             <details
               key={index}
-              className="group border border-border rounded-lg overflow-hidden"
+              className="group bg-background border border-border rounded-lg overflow-hidden"
             >
               <summary className="flex items-center justify-between px-6 py-4 text-left cursor-pointer list-none [&::-webkit-details-marker]:hidden hover:bg-background-warm/50 transition-colors">
                 <span className="text-base font-sans font-medium text-foreground pr-4">

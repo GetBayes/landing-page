@@ -4,6 +4,7 @@ import { getDictionary, hasLocale, type Locale } from "./dictionaries";
 import { notFound } from "next/navigation";
 import ChatWidget from "./components/ChatWidget";
 import CookieConsent from "./components/CookieConsent";
+import { organizationRef } from "./schema";
 import "../globals.css";
 
 const sourceSerif = Source_Serif_4({
@@ -108,10 +109,15 @@ function buildStructuredData(lang: string, dict: Awaited<ReturnType<typeof getDi
 
   const organizationSchema = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: "GetBayes",
-    url: baseUrl,
-    logo: baseUrl + "/og-image.png",
+    ...organizationRef,
+    logo: baseUrl + "/apple-icon.png",
+    image: baseUrl + "/og-image.png",
+    telephone: "+905016510674",
+    address: {
+      "@type": "PostalAddress",
+      addressLocality: "Ankara",
+      addressCountry: "TR",
+    },
     description: isEn
       ? "Professional statistical analysis services for academic research. Publication-ready results delivered quickly."
       : "Akademik araştırmalar için profesyonel istatistik analiz hizmeti. Tez istatistik, SPSS analiz, örneklem büyüklüğü hesaplama.",
@@ -134,6 +140,7 @@ function buildStructuredData(lang: string, dict: Awaited<ReturnType<typeof getDi
     contactPoint: {
       "@type": "ContactPoint",
       email: "info@getbayes.me",
+      telephone: "+905016510674",
       contactType: "customer service",
       availableLanguage: ["English", "Turkish"],
     },
@@ -151,10 +158,7 @@ function buildStructuredData(lang: string, dict: Awaited<ReturnType<typeof getDi
     url: baseUrl,
     inLanguage: isEn ? "en" : "tr",
     description: dict.meta.description,
-    publisher: {
-      "@type": "Organization",
-      name: "GetBayes",
-    },
+    publisher: organizationRef,
   };
 
   // Only the site-wide identity schemas belong in the layout. ProfessionalService
@@ -175,10 +179,13 @@ export function buildOfferingSchemas(
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
+    "@id": `${baseUrl}/#business`,
+    parentOrganization: organizationRef,
+    telephone: "+905016510674",
     name: "GetBayes",
     description: isEn
       ? "Professional statistical analysis for academic research. Analysis in 15 minutes, publication-ready results delivered the same day — within hours, even minutes."
-      : "Akademik araştırmalar için profesyonel istatistiksel analiz. Tez istatistik yapan yerler — analiz 15 dakikada, yayına hazır sonuçlar aynı gün, saatler hatta dakikalar içinde.",
+      : "Akademik araştırmalar için profesyonel istatistiksel analiz: analiz 15 dakikada, yayına hazır sonuçlar aynı gün, saatler hatta dakikalar içinde.",
     url: baseUrl,
     email: "info@getbayes.me",
     address: {
@@ -204,7 +211,7 @@ export function buildOfferingSchemas(
       "@type": "Service",
       name: isEn ? "Statistical Analysis" : "İstatistiksel Analiz Hizmeti",
       description: dict.services.featured.description,
-      provider: { "@type": "Organization", name: "GetBayes" },
+      provider: organizationRef,
       serviceType: "Statistical Analysis",
       areaServed: "Worldwide",
       audience: serviceAudience,
@@ -214,7 +221,7 @@ export function buildOfferingSchemas(
       "@type": "Service",
       name: isEn ? "A Priori Power Analysis" : "Güç Analizi Hesaplama ve Örneklem Büyüklüğü Hesaplama",
       description: dict.services.items[0].description,
-      provider: { "@type": "Organization", name: "GetBayes" },
+      provider: organizationRef,
       serviceType: "Power Analysis",
       areaServed: "Worldwide",
       audience: serviceAudience,
@@ -228,7 +235,7 @@ export function buildOfferingSchemas(
       description: isEn
         ? "Complete statistical analysis for PhD dissertations, master's theses, and medical or dental specialty theses — method selection, analysis, and SPSS-compatible, publication-ready reporting."
         : "Doktora, yüksek lisans ve tıpta/diş hekimliğinde uzmanlık tezleri için eksiksiz istatistik analizi — yöntem seçimi, analiz ve SPSS uyumlu, yayına hazır raporlama.",
-      provider: { "@type": "Organization", name: "GetBayes" },
+      provider: organizationRef,
       serviceType: "Thesis Statistics",
       areaServed: "Worldwide",
       audience: serviceAudience,

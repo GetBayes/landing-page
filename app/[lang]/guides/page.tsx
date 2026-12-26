@@ -5,6 +5,7 @@ import { allTopics } from "../../../content/registry";
 import { notFound } from "next/navigation";
 import ScrollReveal from "../components/ScrollReveal";
 import Footer from "../components/Footer";
+import Navbar from "../components/Navbar";
 import type { Metadata } from "next";
 
 const baseUrl = "https://getbayes.me";
@@ -20,7 +21,6 @@ const copy = {
     guidesHeading: "Rehberler ve Örnekler",
     servicesHeading: "Hizmet Sayfaları",
     aboutHeading: "Bizi Tanıyın",
-    backToHome: "Ana Sayfaya Dön",
   },
   en: {
     metaTitle: "Guides & Resources — Statistical Analysis | GetBayes",
@@ -32,7 +32,6 @@ const copy = {
     guidesHeading: "Guides & Examples",
     servicesHeading: "Service Pages",
     aboutHeading: "Get to Know Us",
-    backToHome: "Back to Home",
   },
 } as const;
 
@@ -145,19 +144,7 @@ export default async function GuidesPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
 
-      <header className="px-6 py-5">
-        <nav aria-label="Guides page navigation">
-          <a
-            href={`/${locale}`}
-            className="inline-flex items-center gap-2 text-foreground hover:opacity-70 transition-opacity"
-          >
-            <span className="text-lg font-serif font-semibold">GetBayes</span>
-            <span className="text-xs font-sans text-foreground-muted">
-              &larr; {c.backToHome}
-            </span>
-          </a>
-        </nav>
-      </header>
+      <Navbar lang={locale} nav={dict.nav} />
 
       <main id="main-content" className="flex-1 px-6 py-10">
         <div className="max-w-3xl mx-auto">
