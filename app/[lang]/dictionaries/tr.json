@@ -55,7 +55,8 @@
       },
       {
         "value": "Aynı gün",
-        "label": "Rapor teslimi"
+        "label": "Rapor teslimi",
+        "topic": "same-day-analysis"
       }
     ],
     "heading": "Her teslimatta",

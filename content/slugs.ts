@@ -10,6 +10,10 @@ export const topicSlugs = {
     en: "thesis-statistics-analysis",
     tr: "tez-istatistik-analizi",
   },
+  "same-day-analysis": {
+    en: "same-day-thesis-statistics",
+    tr: "ayni-gun-tez-istatistik-analizi",
+  },
   "spss-analysis": {
     en: "spss-analysis-service",
     tr: "spss-analizi",
@@ -146,6 +150,10 @@ export const topicLabels: Record<TopicKey, Record<Locale, string>> = {
   "thesis-statistics": {
     en: "Thesis Statistical Analysis",
     tr: "Tez İstatistik Analizi",
+  },
+  "same-day-analysis": {
+    en: "Same-Day Analysis",
+    tr: "Aynı Gün Analiz",
   },
   "spss-analysis": {
     en: "SPSS Analysis Service",

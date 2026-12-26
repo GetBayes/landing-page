@@ -6,6 +6,7 @@ import { topicLabels, topicPath, type TopicKey } from "../../../content/slugs";
 // and links to the guides hub for the rest.
 const featuredTopics: TopicKey[] = [
   "thesis-statistics",
+  "same-day-analysis",
   "spss-analysis",
   "pricing",
   "comparison",

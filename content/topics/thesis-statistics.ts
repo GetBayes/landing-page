@@ -4,9 +4,9 @@ const thesisStatistics: Topic = {
   key: "thesis-statistics",
   kind: "service",
   datePublished: "2026-07-08",
-  dateModified: "2026-07-08",
+  dateModified: "2026-12-27",
   serviceType: "Thesis & Dissertation Statistical Analysis",
-  related: ["spss-analysis", "find-statistician", "article-statistics", "which-test", "pricing", "data-visualization"],
+  related: ["same-day-analysis", "spss-analysis", "find-statistician", "article-statistics", "which-test", "pricing", "data-visualization"],
   locales: {
     tr: {
       metaTitle: "Tez İstatistik Analizi Yaptırma — Yayına Hazır Rapor | GetBayes",

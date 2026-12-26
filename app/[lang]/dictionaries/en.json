@@ -55,7 +55,8 @@
       },
       {
         "value": "Same day",
-        "label": "Report delivery"
+        "label": "Report delivery",
+        "topic": "same-day-analysis"
       }
     ],
     "heading": "Every delivery includes",

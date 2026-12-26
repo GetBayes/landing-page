@@ -4,6 +4,7 @@ import type { Topic } from "./types";
 import type { Locale, TopicKey } from "./slugs";
 import { topicSlugs } from "./slugs";
 import thesisStatistics from "./topics/thesis-statistics";
+import sameDayAnalysis from "./topics/same-day-analysis";
 import spssAnalysis from "./topics/spss-analysis";
 import surveyAnalysis from "./topics/survey-analysis";
 import findStatistician from "./topics/find-statistician";
@@ -39,6 +40,7 @@ import nursingFindService from "./topics/nursing-find-service";
 
 export const topics: Record<TopicKey, Topic> = {
   "thesis-statistics": thesisStatistics,
+  "same-day-analysis": sameDayAnalysis,
   "spss-analysis": spssAnalysis,
   "survey-analysis": surveyAnalysis,
   "find-statistician": findStatistician,

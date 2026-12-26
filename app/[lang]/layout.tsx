@@ -110,6 +110,8 @@ function buildStructuredData(lang: string, dict: Awaited<ReturnType<typeof getDi
   const organizationSchema = {
     "@context": "https://schema.org",
     ...organizationRef,
+    // Matches the Instagram name; tells us apart from the unrelated getbayes.com.
+    alternateName: "GetBayes İstatistik",
     logo: baseUrl + "/apple-icon.png",
     image: baseUrl + "/og-image.png",
     telephone: "+905016510674",
@@ -122,7 +124,7 @@ function buildStructuredData(lang: string, dict: Awaited<ReturnType<typeof getDi
       ? "Professional statistical analysis services for academic research. Publication-ready results delivered quickly."
       : "Akademik araştırmalar için profesyonel istatistik analiz hizmeti. Tez istatistik, SPSS analiz, örneklem büyüklüğü hesaplama.",
     email: "info@getbayes.me",
-    sameAs: ["https://instagram.com/getbayes.me"],
+    sameAs: ["https://instagram.com/getbayes.me", "https://www.youtube.com/@GetBayesIstatistik"],
     knowsAbout: [
       "Statistical Analysis",
       "Biostatistics",
@@ -195,7 +197,7 @@ export function buildOfferingSchemas(
     },
     priceRange: "$$",
     image: baseUrl + "/og-image.png",
-    sameAs: ["https://instagram.com/getbayes.me"],
+    sameAs: ["https://instagram.com/getbayes.me", "https://www.youtube.com/@GetBayesIstatistik"],
   };
 
   const serviceAudience = {

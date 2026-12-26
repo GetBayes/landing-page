@@ -11,6 +11,7 @@ type ServicesProps = {
 
 const serviceTopics: TopicKey[] = [
   "thesis-statistics",
+  "same-day-analysis",
   "article-statistics",
   "spss-analysis",
   "survey-analysis",
