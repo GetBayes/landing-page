@@ -49,8 +49,13 @@
         "label": "Analyses completed"
       },
       {
-        "value": "98%",
-        "label": "Accuracy: 300 of 304 answers correct in our internal test"
+        "value": "Q1",
+        "label": "Surgical journal acceptance with no revisions to the statistics",
+        "topic": "q1-success-story"
+      },
+      {
+        "value": "Same day",
+        "label": "Report delivery"
       }
     ],
     "heading": "Every delivery includes",

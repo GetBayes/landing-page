@@ -2,7 +2,7 @@ import type { Dictionary, Locale } from "../dictionaries";
 import { MessageCircle } from "lucide-react";
 import HeroReport from "./HeroReport";
 import { localizedPath } from "../slugs";
-import { topicPath } from "../../../content/slugs";
+import { topicPath, type TopicKey } from "../../../content/slugs";
 
 type HeroProps = {
   lang: Locale;
@@ -63,9 +63,18 @@ export default function Hero({ lang, hero, heroPreview, trustBar }: HeroProps) {
             {trustBar.figures.map((figure) => (
               <div key={figure.value} className="flex items-center gap-4">
                 <dt className="order-2 text-sm font-sans text-foreground-muted max-w-[15rem]">
-                  {figure.label}
+                  {"topic" in figure && figure.topic ? (
+                    <a
+                      href={topicPath(figure.topic as TopicKey, lang)}
+                      className="underline underline-offset-4 decoration-border-dark hover:decoration-foreground transition-colors"
+                    >
+                      {figure.label}
+                    </a>
+                  ) : (
+                    figure.label
+                  )}
                 </dt>
-                <dd className="text-4xl font-serif font-semibold text-foreground">{figure.value}</dd>
+                <dd className="text-4xl font-serif font-semibold text-foreground whitespace-nowrap">{figure.value}</dd>
               </div>
             ))}
           </dl>

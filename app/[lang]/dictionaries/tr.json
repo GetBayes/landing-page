@@ -49,8 +49,13 @@
         "label": "Tamamlanan analiz"
       },
       {
-        "value": "%98",
-        "label": "Doğruluk: iç testimizde 304 yanıtın 300'ü doğru"
+        "value": "Q1",
+        "label": "Cerrahi dergisinde, istatistiğe revizyon istenmeden kabul",
+        "topic": "q1-success-story"
+      },
+      {
+        "value": "Aynı gün",
+        "label": "Rapor teslimi"
       }
     ],
     "heading": "Her teslimatta",

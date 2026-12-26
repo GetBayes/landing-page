@@ -22,5 +22,5 @@ This version has breaking changes — APIs, conventions, and file structure may 
 ## Content Guidelines
 
 - **Never mention AI** in user-facing copy
-- No counts, rates or percentages about GetBayes without evidence behind them ("100+ analyses" is confirmed by the owner; 98% is **accuracy**, 300 of 304 answers in `kit-benchmark/results/SKOR.txt`, never satisfaction)
+- No counts, rates or percentages about GetBayes without evidence behind them ("100+ analyses" is confirmed by the owner; do not show an accuracy percentage, readers take it as "2% wrong"; show a star rating only from real client reviews)
 - Tone: professional, warm, collaborative — "your research companion"
