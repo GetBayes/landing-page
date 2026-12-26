@@ -26,10 +26,18 @@ function entry(
   };
 }
 
+// These pages don't change when a topic does. Bump the date with the content:
+// scripts/indexnow.mjs only submits URLs whose lastmod moved.
+const pageModified = {
+  power: new Date("2026-07-13"),
+  powerCalculator: new Date("2026-07-13"),
+  privacy: new Date("2026-12-26"),
+  terms: new Date("2026-04-27"),
+} as const;
+
 export default function sitemap(): MetadataRoute.Sitemap {
-  // Static pages carry no per-page date, so they inherit the freshest topic
-  // date in the registry. A hardcoded constant never moves, which leaves Bing
-  // and Google with no reason to schedule a recrawl after a deploy.
+  // The homepage and the guides hub surface the topics, so they inherit the
+  // freshest topic date in the registry.
   const lastModified = new Date(
     Math.max(...topicKeys.map((key) => Date.parse(topics[key].dateModified)))
   );
@@ -48,10 +56,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     entry(home, "tr", lastModified, "weekly", 1.0),
     entry(home, "en", lastModified, "weekly", 1.0),
-    entry(routePaths("power"), "tr", lastModified, "monthly", 0.8),
-    entry(routePaths("power"), "en", lastModified, "monthly", 0.8),
-    entry(routePaths("powerCalculator"), "tr", lastModified, "monthly", 0.7),
-    entry(routePaths("powerCalculator"), "en", lastModified, "monthly", 0.7),
+    entry(routePaths("power"), "tr", pageModified.power, "monthly", 0.8),
+    entry(routePaths("power"), "en", pageModified.power, "monthly", 0.8),
+    entry(routePaths("powerCalculator"), "tr", pageModified.powerCalculator, "monthly", 0.7),
+    entry(routePaths("powerCalculator"), "en", pageModified.powerCalculator, "monthly", 0.7),
     // "stats" and "info" are lead-capture forms carrying a noindex — a
     // sitemap entry for a noindexed URL is a contradictory signal, so they
     // stay out. They remain reachable through the footer and page CTAs.
@@ -64,9 +72,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
         entry(topicPaths(key), "en", topicModified, "monthly", 0.9),
       ];
     }),
-    entry(routePaths("privacy"), "tr", lastModified, "yearly", 0.3),
-    entry(routePaths("privacy"), "en", lastModified, "yearly", 0.3),
-    entry(routePaths("terms"), "tr", lastModified, "yearly", 0.3),
-    entry(routePaths("terms"), "en", lastModified, "yearly", 0.3),
+    entry(routePaths("privacy"), "tr", pageModified.privacy, "yearly", 0.3),
+    entry(routePaths("privacy"), "en", pageModified.privacy, "yearly", 0.3),
+    entry(routePaths("terms"), "tr", pageModified.terms, "yearly", 0.3),
+    entry(routePaths("terms"), "en", pageModified.terms, "yearly", 0.3),
   ];
 }

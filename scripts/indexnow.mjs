@@ -1,4 +1,5 @@
-// Submits all sitemap URLs to IndexNow (Bing, Yandex, Seznam, Naver share the endpoint).
+// Submits new and changed sitemap URLs to IndexNow (Bing, Yandex, Seznam, Naver share the endpoint).
+// Every submission counts against the crawl quota, so unchanged URLs stay out.
 // Runs automatically after `next build` via the postbuild script; can also be
 // run on its own with `pnpm indexnow`.
 // Docs: https://www.indexnow.org/documentation
@@ -8,10 +9,14 @@ import { readFile } from "node:fs/promises";
 // Flags rather than env vars: `VAR=1 node ...` is bash-only and would break
 // `pnpm indexnow` on Windows, where package scripts run through cmd.exe.
 //   --deploy-only  skip unless this is a Vercel production build
+//   --all          submit every URL, changed or not (first setup, slug migrations)
+//   --dry-run      print the list without submitting
 //   --strict       exit non-zero on failure (default is to warn and pass)
 const args = new Set(process.argv.slice(2));
 const deployOnly = args.has("--deploy-only");
 const strict = args.has("--strict");
+const submitAll = args.has("--all");
+const dryRun = args.has("--dry-run");
 
 const HOST = "getbayes.me";
 const KEY = "2af67305b9403487791d0b46760cb2cc";
@@ -36,6 +41,28 @@ async function loadSitemap() {
   }
 }
 
+function parseSitemap(xml) {
+  return new Map(
+    [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].map(([, block]) => [
+      block.match(/<loc>([^<]+)<\/loc>/)?.[1],
+      block.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1],
+    ])
+  );
+}
+
+// During a build the live sitemap still belongs to the previous deploy, so a
+// URL that is missing there or carries another lastmod is what this deploy
+// changes.
+async function changedUrls(next) {
+  const res = await fetch(SITEMAP_URL, { cache: "no-store" });
+  if (!res.ok) {
+    throw new Error(`Failed to fetch live sitemap: ${res.status} ${res.statusText}`);
+  }
+  const live = parseSitemap(await res.text());
+  if (live.size === 0) throw new Error("Live sitemap has no URLs to compare with.");
+  return [...next].filter(([url, mod]) => live.get(url) !== mod).map(([url]) => url);
+}
+
 async function main() {
   if (deployOnly && process.env.VERCEL_ENV !== "production") {
     console.log("Not a Vercel production build — skipping IndexNow.");
@@ -43,14 +70,26 @@ async function main() {
   }
 
   const xml = await loadSitemap();
-  const urlList = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  const next = parseSitemap(xml);
+
+  if (next.size === 0) {
+    throw new Error("No URLs found in sitemap.");
+  }
+
+  const urlList = submitAll ? [...next.keys()] : await changedUrls(next);
 
   if (urlList.length === 0) {
-    throw new Error("No URLs found in sitemap.");
+    console.log("No new or changed URLs — nothing to submit.");
+    return;
   }
 
   console.log(`Submitting ${urlList.length} URLs to IndexNow:`);
   urlList.forEach((u) => console.log(`  ${u}`));
+
+  if (dryRun) {
+    console.log("Dry run — not submitted.");
+    return;
+  }
 
   const submit = await fetch("https://api.indexnow.org/indexnow", {
     method: "POST",
